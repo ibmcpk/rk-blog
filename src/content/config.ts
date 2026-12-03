@@ -37,4 +37,13 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { ideas, notes };
+const apples = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    draft: z.boolean().optional(),
+  }),
+});
+
+export const collections = { ideas, notes, apples };

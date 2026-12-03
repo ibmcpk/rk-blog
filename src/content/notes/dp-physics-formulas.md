@@ -1,6 +1,6 @@
 ---
 title: "DP Physics · formula booklet"
-description: "Motion, fields, waves and energy — with a short recall quiz."
+description: "Motion, fields, waves and energy — with a five-minute Apple quiz."
 subject: "DP Physics"
 level: "DP"
 order: 1
@@ -32,23 +32,3 @@ Current $I=\frac{\Delta Q}{\Delta t}$; resistance $R=V/I$; electrical power $P=V
 ## Quantum and nuclear
 
 Photon energy $E=hf=\frac{hc}{\lambda}$; mass-energy equivalence $E=mc^2$. Exponential decay $N=N_0e^{-\lambda t}$, with half-life $t_{1/2}=\frac{\ln2}{\lambda}$ and activity $A=\lambda N$.
-
-## Recall quiz
-
-Write each formula without looking.
-
-1. What is displacement for constant acceleration in terms of $u$, $a$ and $t$?
-2. What is centripetal acceleration in terms of speed and radius?
-3. What relates wave speed, frequency and wavelength?
-4. What is electrical power in terms of current and resistance?
-5. What is photon energy in terms of frequency?
-6. How are decay constant and half-life related?
-
-## Check your recall
-
-1. $s=ut+\frac12at^2$.
-2. $a=\frac{v^2}{r}$.
-3. $v=f\lambda$.
-4. $P=I^2R$.
-5. $E=hf$.
-6. $t_{1/2}=\frac{\ln2}{\lambda}$.

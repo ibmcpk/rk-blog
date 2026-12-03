@@ -13,6 +13,8 @@ export async function getStaticPaths() {
 }
 
 const { doc } = Astro.props;
+const apples = await getCollection("apples", ({ data }) => !data.draft);
+const apple = apples.find(item => item.slug === doc.slug);
 const { Content } = await doc.render();
 const { title, description, subject, level, updated } = doc.data;
 
@@ -34,5 +36,22 @@ const meta = [level, subject, `updated ${formatMonth(updated)}`];
       download>↓ &nbsp; Download this note as a PDF</a
     >
   </p>
+  {
+    apple && (
+      <p>
+        <a
+          class="pdf-download"
+          href={`/generated-notes/${doc.slug}-apple.pdf`}
+          download
+        >
+          ↓ &nbsp; Download Apple quiz (PDF)
+        </a>
+        <span>
+          {" "}
+          &nbsp; <a href={`/notes/${doc.slug}/apple/`}>Read Apple online</a>
+        </span>
+      </p>
+    )
+  }
   <Content />
 </Article>

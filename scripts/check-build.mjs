@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import matter from "gray-matter";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
+import { PDFDocument } from "pdf-lib";
 
 const html = path => readFileSync(`dist/${path}`, "utf8");
 const notes = readdirSync("src/content/notes").filter(f => f.endsWith(".md"));
@@ -31,8 +32,21 @@ for (const slug of [
 ]) {
   assert.ok(existsSync(`dist/generated-notes/${slug}.pdf`));
   const page = html(`notes/${slug}/index.html`);
-  assert.match(page, /Recall quiz/);
-  assert.match(page, /Check your recall/);
+  const quizPath = `/generated-notes/${slug}-apple.pdf`;
+  assert.ok(page.includes(quizPath), `${slug}: missing Apple download`);
+  assert.ok(page.includes(`/notes/${slug}/apple/`));
+  const apple = html(`notes/${slug}/apple/index.html`);
+  for (const label of ["Multiple choice", "Fill in the blanks", "Answer key"])
+    assert.ok(apple.includes(label));
+  const pdf = await PDFDocument.load(readFileSync(`dist${quizPath}`));
+  assert.equal(pdf.getPageCount(), 2, `${slug}: Apple must be two pages`);
+  for (const p of pdf.getPages()) {
+    assert.ok(
+      Math.abs(p.getWidth() - 595.28) < 1 &&
+        Math.abs(p.getHeight() - 841.89) < 1,
+      `${slug}: not A4`
+    );
+  }
 }
 const parser = unified().use(remarkParse);
 for (const file of readdirSync("src/content/ideas").filter(f =>

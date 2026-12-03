@@ -1,6 +1,6 @@
 ---
 title: "MYP Physics · formula booklet"
-description: "Movement, energy, waves and circuits — with a short recall quiz."
+description: "Movement, energy, waves and circuits — with a five-minute Apple quiz."
 subject: "MYP Physics"
 level: "MYP"
 order: 1
@@ -24,21 +24,3 @@ Heating without a change of state: $Q = mc\Delta T$, where $c$ is specific heat 
 ## Waves and circuits
 
 Wave speed $v = f\lambda$; period $T = 1/f$. Charge $Q = It$; potential difference $V = IR$ for an ohmic conductor; electrical power $P = VI$; electrical energy transferred $E = Pt$.
-
-## Recall quiz
-
-Write each formula without looking. No numerical calculation is needed.
-
-1. How are resultant force, mass and acceleration related?
-2. What is the kinetic energy formula?
-3. What relates wave speed, frequency and wavelength?
-4. How are charge, current and time related?
-5. What is the efficiency percentage?
-
-## Check your recall
-
-1. $F = ma$.
-2. $E_k = \frac12 mv^2$.
-3. $v = f\lambda$.
-4. $Q = It$.
-5. $\eta = \frac{\text{useful output}}{\text{total input}} \times 100\%$.

@@ -7,6 +7,7 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import { PDFDocument } from "pdf-lib";
 
 const require = createRequire(import.meta.url);
 const { NodeCompiler } = require("@myriaddreamin/typst-ts-node-compiler");
@@ -30,7 +31,18 @@ fs.rmSync(scratch, { recursive: true, force: true });
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(scratch, { recursive: true });
 fs.mkdirSync(output, { recursive: true });
-const compiler = NodeCompiler.create({ workspace: scratch });
+// Tinos is a metrically compatible substitute for the proprietary Times New Roman.
+const fontRoot = path.join(root, "node_modules/@expo-google-fonts/tinos");
+const fontPaths = [
+  "400Regular",
+  "400Regular_Italic",
+  "700Bold",
+  "700Bold_Italic",
+].map(dir => path.join(fontRoot, dir));
+const compiler = NodeCompiler.create({
+  workspace: scratch,
+  fontArgs: [{ fontPaths }],
+});
 const text = value => `#text(${JSON.stringify(value)})`;
 let count = 0;
 function equation(latex, display = false) {
@@ -45,10 +57,10 @@ function equation(latex, display = false) {
   svg = svg
     .replace(/width="[\d.]+ex"/, `width="${width * 8}px"`)
     .replace(/height="[\d.]+ex"/, `height="${height * 8}px"`)
-    .replaceAll("currentColor", "#2b2825");
+    .replaceAll("currentColor", "#000000");
   const name = `math-${count++}.svg`;
   fs.writeFileSync(path.join(scratch, name), svg);
-  const w = Math.min(width * 5.1, 430).toFixed(2);
+  const w = Math.min(width * 5.55, 410).toFixed(2);
   // A bounded box keeps long display equations inside the printable area.
   return display
     ? `#align(center)[#image("${name}", width: ${w}pt)]\n`
@@ -79,7 +91,7 @@ function inline(node) {
 function block(node) {
   switch (node.type) {
     case "heading":
-      return `${node.children.map(n => n.value || "").join("") === "Recall quiz" ? "#pagebreak()\n" : ""}#heading(level: ${Math.min(node.depth, 3)})[${node.children.map(inline).join("")}]\n`;
+      return `#block(above: 0.8em, below: 0.35em, sticky: true)[#strong[${node.children.map(inline).join("")}]]\n`;
     case "paragraph":
       return `${node.children.map(inline).join("")}\n\n`;
     case "math":
@@ -111,23 +123,66 @@ function block(node) {
       return (node.children || []).map(block).join("");
   }
 }
-for (const file of fs
-  .readdirSync(path.join(root, "src/content/notes"))
-  .filter(f => f.endsWith(".md"))) {
+// Word 2003's Normal style: a white A4 page, black 12 pt serif type and
+// classic Word margins. Tinos provides Times-compatible metrics without
+// requiring a licensed Microsoft font on the build machine.
+const preamble = `#set page(paper: "a4", margin: (x: 1.25in, y: 1in), footer: context [#align(left)[#link("https://rashidkhalid.pk")[rashidkhalid.pk]#h(1fr)#if counter(page).final().first() > 1 [#counter(page).display()]]])
+#set text(font: "Tinos", size: 12pt, fill: black)
+#set par(leading: 0.65em, justify: false)
+`;
+const readCollection = name =>
+  fs
+    .readdirSync(path.join(root, `src/content/${name}`))
+    .filter(f => f.endsWith(".md"));
+const notes = new Map();
+for (const file of readCollection("notes")) {
   const { data, content } = matter.read(
     path.join(root, "src/content/notes", file)
   );
+  notes.set(path.parse(file).name, data);
   if (data.draft || data.file) continue;
   const tree = parser.parse(content);
-  const typst = `#set page(paper: "a4", margin: (x: 22mm, y: 20mm), footer: context align(right)[#text(size: 8pt, fill: luma(45%))[Rashid Khalid · #counter(page).display()]])\n#set text(size: 11pt, fill: rgb("#2b2825"))\n#set par(leading: 0.9em, justify: false)\n#set heading(numbering: none)\n#text(size: 21pt, weight: "bold")[${text(data.title)}]\n\n#text(size: 10pt, fill: rgb("#2f6f66"))[${text(`${data.level} · ${data.subject} · rashidkhalid.pk`)}]\n\n${tree.children.map(block).join("\n")}`;
+  const typst = `${preamble}#strong[${text(data.title)}]\n\n${tree.children.map(block).join("\n")}`;
   const filename = path.join(scratch, `${path.parse(file).name}.typ`);
   fs.writeFileSync(filename, typst);
-  try {
-    const pdf = compiler.pdf({ mainFilePath: filename });
-    fs.writeFileSync(path.join(output, `${path.parse(file).name}.pdf`), pdf);
-    console.log(`PDF: ${file}`);
-  } catch (error) {
-    console.error(`Failed to compile ${file}:`, error);
-    process.exitCode = 1;
-  }
+  const pdf = compiler.pdf({ mainFilePath: filename });
+  fs.writeFileSync(path.join(output, `${path.parse(file).name}.pdf`), pdf);
+  console.log(`Note PDF: ${file}`);
+}
+for (const file of readCollection("apples")) {
+  const slug = path.parse(file).name;
+  const note = notes.get(slug);
+  if (!note) throw new Error(`Apple ${file} has no matching note.`);
+  const { data, content } = matter.read(
+    path.join(root, "src/content/apples", file)
+  );
+  if (data.draft || note.draft) continue;
+  const tree = parser.parse(content);
+  const answerIndexes = tree.children
+    .map((node, index) =>
+      node.type === "heading" &&
+      node.depth === 2 &&
+      node.children.map(n => n.value || "").join("") === "Answer key"
+        ? index
+        : -1
+    )
+    .filter(index => index >= 0);
+  if (answerIndexes.length !== 1 || answerIndexes[0] === 0)
+    throw new Error(
+      `Apple ${file} needs exactly one Answer key heading after the questions.`
+    );
+  const index = answerIndexes[0];
+  const questions = tree.children.slice(0, index).map(block).join("\n");
+  const answers = tree.children.slice(index).map(block).join("\n");
+  const typst = `${preamble}#strong[${text(data.title)}]\n\n${questions}\n#pagebreak()\n#strong[${text(data.title)}]\n\n${answers}`;
+  const filename = path.join(scratch, `${slug}-apple.typ`);
+  fs.writeFileSync(filename, typst);
+  const pdf = compiler.pdf({ mainFilePath: filename });
+  const document = await PDFDocument.load(pdf);
+  if (document.getPageCount() !== 2)
+    throw new Error(
+      `Apple ${file} must have exactly two pages, got ${document.getPageCount()}. Shorten its content.`
+    );
+  fs.writeFileSync(path.join(output, `${slug}-apple.pdf`), pdf);
+  console.log(`Apple PDF: ${file}`);
 }
