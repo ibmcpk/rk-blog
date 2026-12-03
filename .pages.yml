@@ -1,0 +1,103 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: ideas
+    label: Ideas
+    type: collection
+    path: src/content/ideas
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      fields: [title, pubDatetime, draft]
+      primary: title
+      default: { sort: pubDatetime, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - {
+          name: description,
+          label: Short description,
+          type: text,
+          required: true,
+        }
+      - {
+          name: pubDatetime,
+          label: Published,
+          type: date,
+          required: true,
+          options: { format: "yyyy-MM-dd" },
+        }
+      - {
+          name: modDatetime,
+          label: Updated,
+          type: date,
+          options: { format: "yyyy-MM-dd" },
+        }
+      - { name: author, label: Author, type: string }
+      - { name: draft, label: Draft, type: boolean }
+      - { name: canonicalURL, label: Canonical URL, type: string }
+      - name: body
+        label: English paragraph
+        type: code
+        options: { format: markdown }
+      - name: urdu
+        label: Urdu paragraph
+        description: Continue the conversation in Urdu, rather than translating the English.
+        type: text
+        required: true
+  - name: notes
+    label: Notes
+    type: collection
+    path: src/content/notes
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      fields: [title, subject, level, draft]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - {
+          name: description,
+          label: Short description,
+          type: text,
+          required: true,
+        }
+      - name: subject
+        label: Subject
+        type: select
+        required: true
+        options:
+          values:
+            [MYP Maths, MYP Physics, Maths AA, DP Physics, Chemistry, Study]
+      - { name: level, label: Level, type: string, required: true }
+      - { name: order, label: Order within subject, type: number, default: 100 }
+      - {
+          name: updated,
+          label: Updated,
+          type: date,
+          required: true,
+          options: { format: "yyyy-MM-dd" },
+        }
+      - { name: draft, label: Draft, type: boolean }
+      - name: file
+        label: Optional uploaded PDF
+        description: Leave blank to generate a PDF from the Markdown below when the site builds.
+        type: file
+      - name: body
+        label: Note (Markdown and LaTeX)
+        description: Use dollar signs for mathematics. The PDF is generated from this same text.
+        type: code
+        options: { format: markdown }
+
+  - name: who
+    label: Who
+    type: file
+    path: src/data/who.json
+    fields:
+      - { name: intro, label: Introduction, type: string, required: true }
+      - { name: path, label: A little of the path, type: string, list: true }
+
+settings:
+  content:
+    merge: true

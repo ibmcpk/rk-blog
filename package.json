@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build && jampack ./dist",
+    "dev": "npm run pdfs && astro dev",
+    "start": "npm run dev",
+    "build": "npm run pdfs && astro build && jampack ./dist",
     "preview": "astro preview",
     "sync": "astro sync",
     "astro": "astro",
@@ -13,24 +13,33 @@
     "format": "prettier --write . --plugin=prettier-plugin-astro",
     "check": "astro check",
     "prepare": "husky install",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "pdfs": "node scripts/generate-pdfs.mjs",
+    "test": "npm run build && node scripts/check-build.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.4.1",
     "@astrojs/mdx": "^2.3.1",
     "@astrojs/rss": "^4.0.2",
     "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/noto-nastaliq-urdu": "^5.3.0",
     "@fontsource/source-serif-4": "^5.3.1",
+    "@myriaddreamin/typst-ts-node-compiler": "^0.7.0",
     "@resvg/resvg-js": "^2.6.0",
     "astro": "^4.2.1",
     "fuse.js": "^7.0.0",
     "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
     "katex": "^0.16.47",
+    "mathjax-full": "^3.2.2",
     "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
     "satori": "^0.10.11",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "unified": "^11.0.5"
   },
   "devDependencies": {
     "@astrojs/react": "^3.0.9",

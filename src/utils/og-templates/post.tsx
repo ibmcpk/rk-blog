@@ -2,7 +2,7 @@ import { SITE } from "@config";
 import type { CollectionEntry } from "astro:content";
 import { ringDataUri } from "./ring";
 
-export default (post: CollectionEntry<"blog">) => {
+export default (post: CollectionEntry<"ideas">) => {
   return (
     <div
       style={{

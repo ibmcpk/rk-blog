@@ -3,15 +3,15 @@ import { SITE } from "@config";
 import Glyph from "./Glyph.astro";
 
 export interface Props {
-  activeNav?: "documents" | "writings" | "about" | "search";
+  activeNav?: "notes" | "ideas" | "who" | "search";
 }
 
 const { activeNav } = Astro.props;
 
 const links = [
-  { href: "/documents/", label: "Documents", key: "documents" },
-  { href: "/writings/", label: "Writings", key: "writings" },
-  { href: "/about/", label: "About", key: "about" },
+  { href: "/notes/", label: "Notes", key: "notes" },
+  { href: "/ideas/", label: "Ideas", key: "ideas" },
+  { href: "/who/", label: "Who", key: "who" },
 ] as const;
 ---
 

@@ -4,13 +4,13 @@ export const SITE: Site = {
   website: "https://rashidkhalid.pk",
   title: "Rashid Khalid",
   author: "Rashid Khalid",
-  desc: "Notes for students, a few writings, and how learning works. Maths, MYP and DP, in Lahore.",
+  desc: "Notes for students, a few ideas, and how learning works. Maths, chemistry and physics in Lahore.",
   ogImage: "og.png",
   lightAndDarkMode: true,
   scheduledPostMargin: 15 * 60 * 1000, // 15 minutes
   location: "Lahore",
   github: "https://github.com/ibmcpk",
-  // Add an address to show a "write to me" link on the About page.
+  // Add an address to show a "write to me" link on the Who page.
   email: "",
 };
 

@@ -1,65 +1,37 @@
 # rashidkhalid.pk
 
-The personal site of Rashid Khalid: one-page documents for students, a few
-writings, and how learning works. Built with [Astro](https://astro.build) and
-published with GitHub Pages.
+A small personal site: notes for students, ideas, and how learning works. Built with [Astro](https://astro.build), and published on GitHub Pages.
 
-## Adding a document
+## Editing in Pages CMS
 
-Create a file in `src/content/docs/`, for example `vectors-in-one-page.md`:
+Open [Pages CMS](https://app.pagescms.org/) and select this repository and the branch you want to edit. `.pages.yml` describes the **Ideas**, **Notes** and **Who** editors. Changes need to reach `main` to publish. A draft is excluded from the site.
 
-```md
----
-title: "Vectors in one page"
-description: "One line that says what the page is for."
-subject: "Maths AA" # Maths AA | MYP Maths | Chemistry | Study
-level: "DP"
-order: 10 # position within the subject; lower comes first
-updated: 2026-12-03
----
+An idea has a short English paragraph in the Markdown body and a separate Urdu paragraph in the `urdu` field. The Urdu continues the thought, rather than translating it. The site sets it in Noto Nastaliq Urdu.
 
-Ordinary Markdown. Mathematics: `$...$` on a line, `$$...$$` on its own.
-```
+Each note has a Markdown body. Write inline mathematics as `$...$` and display mathematics as `$$...$$`; the site builds a PDF from the same text. The PDF renderer supports paragraphs, headings, lists, tables, links and LaTeX mathematics. Keep filenames flat and use lowercase hyphenated names. An optional uploaded PDF overrides the generated PDF; when using one, update the upload separately if the text changes. For an uploaded PDF, the note page still contains the Markdown body.
 
-A margin note goes at the end of a paragraph:
+## Editing files directly
 
-```html
-<span class="sidenote" role="note">A short aside.</span>
-```
+Ideas live in `src/content/ideas/`, notes in `src/content/notes/`, and the Who page text in `src/data/who.json`. See existing files for frontmatter. `subject` must be one of `MYP Maths`, `MYP Physics`, `Maths AA`, `DP Physics`, `Chemistry` or `Study`. Lower `order` values appear first within a subject. To upload a PDF, place it under `public/uploads/` and set `file: "/uploads/name.pdf"` in the note frontmatter.
 
-To attach a PDF, put it in `public/files/` and add `file: "/files/vectors.pdf"`
-to the frontmatter. The Documents page then links straight to the file.
-
-Add `draft: true` to keep a page out of the published site.
-
-## Adding a writing
-
-Create a file in `src/content/blog/` with `title`, `description` and
-`pubDatetime`. Use `.mdx` instead of `.md` if the piece needs a component, as
-`how-learning-works.mdx` does for its figure.
-
-## Working on it
+The PDFs in `public/generated-notes/` are generated locally at dev/build time and are not committed. `scripts/generate-pdfs.mjs` uses MathJax and Typst; no separate LaTeX installation is needed. Formulae in the PDFs are vector graphics, so use the web version for selectable mathematical text. The booklets are independent revision aids, not official IB documents; check the current course and assessment requirements.
 
 ```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # static site in dist/
-npm run check    # types
-npm run format   # prettier
+npm ci
+npm run dev       # local preview; builds PDFs first
+npm run pdfs      # regenerate PDFs only
+npm run build     # static site in dist/
+npm run test      # build and check notes, quizzes and ideas
+npm run check     # Astro types
+npm run lint
+npm run format
 ```
 
 ## Publishing
 
-Every push to `main` builds the site with GitHub Actions
-(`.github/workflows/deploy.yml`) and publishes it to GitHub Pages.
+Every push to `main` builds and deploys with `.github/workflows/deploy.yml`. Set the custom domain once under repository **Settings → Pages → Custom domain**: `rashidkhalid.pk`. With Actions-based Pages, a repository `CNAME` file is ignored.
 
-The custom domain is set once in the repository, under **Settings → Pages →
-Custom domain**: `rashidkhalid.pk`. (With an Actions-based site, a `CNAME`
-file in the repository is ignored, so there is none here.)
-
-DNS is on Cloudflare. These are the web records — all set to **DNS only**
-(grey cloud), because GitHub Pages cannot issue its certificate behind
-Cloudflare's proxy:
+Set the domain on GitHub **before** changing the Cloudflare DNS records. Set these web records to **DNS only** (grey cloud):
 
 | Type  | Name | Content          |
 | ----- | ---- | ---------------- |
@@ -69,14 +41,8 @@ Cloudflare's proxy:
 | A     | @    | 185.199.111.153  |
 | CNAME | www  | ibmcpk.github.io |
 
-Set the domain on GitHub first, then change the records. GitHub checks the DNS
-and issues the certificate, which can take a few minutes and occasionally up
-to an hour.
-
-The email records (MX, SPF) are left alone.
+Leave email records (MX and SPF) alone. GitHub's certificate can take time to issue. Root-relative links are intended for the custom domain, not the temporary project URL.
 
 ## Credits
 
-Started from [AstroPaper](https://github.com/satnaing/astro-paper) (MIT).
-Typefaces: Source Serif 4 and IBM Plex Mono, self-hosted through Fontsource.
-Mathematics: KaTeX.
+Started from [AstroPaper](https://github.com/satnaing/astro-paper) (MIT). Typefaces: Source Serif 4, IBM Plex Mono and Noto Nastaliq Urdu, self-hosted through Fontsource. Mathematics: KaTeX on the site; MathJax and Typst for PDFs.
