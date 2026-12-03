@@ -1,0 +1,56 @@
+---
+// A faint honeycomb behind the home page's opening lines. The hexagon is the
+// same shape as the site's mark; tiled, it is also the regular polygon that
+// covers the plane with no gaps.
+const side = 14; // circumradius of one hexagon
+const width = Math.sqrt(3) * side;
+const height = 3 * side;
+
+const hexagon = (cx: number, cy: number) => {
+  const points = [
+    [cx, cy - side],
+    [cx + width / 2, cy - side / 2],
+    [cx + width / 2, cy + side / 2],
+    [cx, cy + side],
+    [cx - width / 2, cy + side / 2],
+    [cx - width / 2, cy - side / 2],
+  ];
+  return `M${points.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L")}Z`;
+};
+
+// One tile holds five hexagons: four at the corners and one in the middle.
+const centres = [
+  [0, 0],
+  [width, 0],
+  [0, height],
+  [width, height],
+  [width / 2, height / 2],
+];
+const tile = centres.map(([x, y]) => hexagon(x, y)).join("");
+---
+
+<svg class="lattice" viewBox="0 0 320 280" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern
+      id="lattice-hexagons"
+      width={width}
+      height={height}
+      patternUnits="userSpaceOnUse"
+    >
+      <path d={tile} fill="none" stroke="currentColor" stroke-width="1"></path>
+    </pattern>
+    <radialGradient id="lattice-fade" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"></stop>
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0.5"></stop>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+    </radialGradient>
+    <mask id="lattice-mask">
+      <rect width="320" height="280" fill="url(#lattice-fade)"></rect>
+    </mask>
+  </defs>
+  <rect
+    width="320"
+    height="280"
+    fill="url(#lattice-hexagons)"
+    mask="url(#lattice-mask)"></rect>
+</svg>

@@ -1,0 +1,63 @@
+---
+export interface Props {
+  name: "ring" | "eq" | "because" | "therefore" | "arrow-left" | "arrow-up";
+  class?: string;
+}
+
+const { name, class: className = "h-4 w-4" } = Astro.props;
+
+// Small marks, drawn rather than typed, so they do not depend on which
+// symbols a reader's fonts happen to carry.
+const glyphs = {
+  // A benzene ring: a hexagon with alternating double bonds.
+  ring: {
+    viewBox: "0 0 24 24",
+    stroke: true,
+    body: '<path d="M12 2 20.66 7v10L12 22 3.34 17V7Z"/><path d="M12.77 5.68l4.33 2.5M17.1 15.83l-4.33 2.5M6.14 14.5V9.5"/>',
+  },
+  // Reversible reaction arrows.
+  eq: {
+    viewBox: "0 0 16 16",
+    stroke: true,
+    body: '<path d="M2 5.5h12M14 5.5l-3.5 3M14 10.5H2M2 10.5l3.5-3"/>',
+  },
+  // ∵
+  because: {
+    viewBox: "0 0 12 12",
+    stroke: false,
+    body: '<circle cx="3" cy="3.5" r="1.4"/><circle cx="9" cy="3.5" r="1.4"/><circle cx="6" cy="8.5" r="1.4"/>',
+  },
+  // ∴
+  therefore: {
+    viewBox: "0 0 12 12",
+    stroke: false,
+    body: '<circle cx="6" cy="3.5" r="1.4"/><circle cx="3" cy="8.5" r="1.4"/><circle cx="9" cy="8.5" r="1.4"/>',
+  },
+  "arrow-left": {
+    viewBox: "0 0 16 16",
+    stroke: true,
+    body: '<path d="M13 8H3M7 4 3 8l4 4"/>',
+  },
+  "arrow-up": {
+    viewBox: "0 0 16 16",
+    stroke: true,
+    body: '<path d="M8 13V3M4 7l4-4 4 4"/>',
+  },
+} as const;
+
+const glyph = glyphs[name];
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={glyph.viewBox}
+  class={className}
+  fill={glyph.stroke ? "none" : "currentColor"}
+  stroke={glyph.stroke ? "currentColor" : "none"}
+  stroke-width={glyph.stroke ? "1.5" : undefined}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={glyph.body}
+/>
