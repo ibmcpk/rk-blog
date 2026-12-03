@@ -1,12 +1,7 @@
 ---
-export interface Props {
-  noPadding?: boolean;
-  ariaHidden?: boolean;
-}
-
-const { noPadding = false, ariaHidden = true } = Astro.props;
+import Glyph from "./Glyph.astro";
 ---
 
-<div class={`max-w-3xl mx-auto ${noPadding ? "px-0" : "px-4"}`}>
-  <hr class="border-skin-line" aria-hidden={ariaHidden} />
+<div class="divider" role="separator" aria-hidden="true">
+  <Glyph name="eq" class="h-3.5 w-3.5" />
 </div>

@@ -1,26 +1,23 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import satori, { type SatoriOptions } from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { type CollectionEntry } from "astro:content";
 import postOgImage from "./og-templates/post";
 import siteOgImage from "./og-templates/site";
 
-const fetchFonts = async () => {
-  // Regular Font
-  const fontFileRegular = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.regular.ttf"
-  );
-  const fontRegular: ArrayBuffer = await fontFileRegular.arrayBuffer();
-
-  // Bold Font
-  const fontFileBold = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.bold.ttf"
-  );
-  const fontBold: ArrayBuffer = await fontFileBold.arrayBuffer();
-
-  return { fontRegular, fontBold };
-};
-
-const { fontRegular, fontBold } = await fetchFonts();
+// Satori needs static font files. They are read from the installed
+// @fontsource package, so the build never has to reach the network. The path
+// is taken from the working directory (the project root) because the bundled
+// module no longer lives next to node_modules.
+const fontDir = path.join(
+  process.cwd(),
+  "node_modules/@fontsource/source-serif-4/files"
+);
+const [regular, semibold] = await Promise.all([
+  readFile(path.join(fontDir, "source-serif-4-latin-400-normal.woff")),
+  readFile(path.join(fontDir, "source-serif-4-latin-600-normal.woff")),
+]);
 
 const options: SatoriOptions = {
   width: 1200,
@@ -28,14 +25,14 @@ const options: SatoriOptions = {
   embedFont: true,
   fonts: [
     {
-      name: "IBM Plex Mono",
-      data: fontRegular,
+      name: "Source Serif 4",
+      data: regular,
       weight: 400,
       style: "normal",
     },
     {
-      name: "IBM Plex Mono",
-      data: fontBold,
+      name: "Source Serif 4",
+      data: semibold,
       weight: 600,
       style: "normal",
     },
