@@ -1,6 +1,6 @@
 ---
 title: "DP Maths AA · formula booklet"
-description: "Structures, change, space and uncertainty — with a short recall quiz."
+description: "Structures, change, space and uncertainty — with a five-minute Apple quiz."
 subject: "Maths AA"
 level: "DP · AA"
 order: 0
@@ -34,23 +34,3 @@ Integration reverses differentiation: $\int x^n\,dx=\frac{x^{n+1}}{n+1}+C$ for $
 ## Data and probability
 
 $P(A\cup B)=P(A)+P(B)-P(A\cap B)$; $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$ when $P(B)>0$. If $X\sim\mathrm{Bin}(n,p)$, $P(X=r)=\binom nr p^r(1-p)^{n-r}$, $E(X)=np$ and $\mathrm{Var}(X)=np(1-p)$. Standardise a normal variable with $z=\frac{x-\mu}{\sigma}$.
-
-## Recall quiz
-
-Write the relationships without looking.
-
-1. What is the sum of the first $n$ terms of an arithmetic sequence?
-2. What is the cosine rule?
-3. What is the chain rule?
-4. What is integration by parts?
-5. What is the variance of a binomial random variable?
-6. What is De Moivre's formula for $z^n$? (HL)
-
-## Check your recall
-
-1. $S_n=\frac n2(2u_1+(n-1)d)$.
-2. $c^2=a^2+b^2-2ab\cos C$.
-3. $\frac{d}{dx}f(g(x))=f'(g(x))g'(x)$.
-4. $\int u\,dv=uv-\int v\,du$.
-5. $\mathrm{Var}(X)=np(1-p)$.
-6. $z^n=r^n(\cos n\theta+i\sin n\theta)$ for $z=r(\cos\theta+i\sin\theta)$ and integer $n$.

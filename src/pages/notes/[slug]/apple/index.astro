@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Article from "@layouts/Article.astro";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes", ({ data }) => !data.draft);
+  const apples = await getCollection("apples", ({ data }) => !data.draft);
+  return apples
+    .filter(apple => notes.some(note => note.slug === apple.slug))
+    .map(apple => ({ params: { slug: apple.slug }, props: { apple } }));
+}
+
+const { apple } = Astro.props;
+const { Content } = await apple.render();
+---
+
+<Article
+  title={apple.data.title}
+  description={apple.data.description}
+  meta={["5 minutes", "formula recall"]}
+  backHref={`/notes/${apple.slug}/`}
+  backLabel="back to note"
+  activeNav="notes"
+>
+  <p>
+    <a
+      class="pdf-download"
+      href={`/generated-notes/${apple.slug}-apple.pdf`}
+      download>↓ &nbsp; Download Apple quiz (PDF)</a
+    >
+  </p>
+  <Content />
+</Article>

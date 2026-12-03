@@ -90,6 +90,25 @@ content:
         type: code
         options: { format: markdown }
 
+  - name: apples
+    label: Apple quizzes
+    type: collection
+    path: src/content/apples
+    filename: { template: "{primary}.md", field: true }
+    subfolders: false
+    view:
+      fields: [title, draft]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: string, required: true }
+      - { name: draft, label: Draft, type: boolean }
+      - name: body
+        label: Apple quiz (Markdown and LaTeX)
+        description: Filename must match the associated note. Include Multiple choice, Fill in the blanks, and Answer key headings. Questions must fit one page and the answer key one page.
+        type: code
+        options: { format: markdown }
+
   - name: who
     label: Who
     type: file

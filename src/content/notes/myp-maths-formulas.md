@@ -1,6 +1,6 @@
 ---
 title: "MYP Maths · formula booklet"
-description: "Patterns, shape, change and data — with a short recall quiz."
+description: "Patterns, shape, change and data — with a five-minute Apple quiz."
 subject: "MYP Maths"
 level: "MYP"
 order: 1
@@ -30,21 +30,3 @@ For a right triangle, $\sin\theta = \frac{\text{opposite}}{\text{hypotenuse}}$, 
 ## Data and chance
 
 Mean $\bar{x} = \frac{\sum x}{n}$; mean with frequencies $\bar{x} = \frac{\sum fx}{\sum f}$. Probability $P(A) = \frac{\text{favourable outcomes}}{\text{equally likely outcomes}}$, and $P(\text{not }A) = 1-P(A)$. For independent events, $P(A\text{ and }B) = P(A)P(B)$.
-
-## Recall quiz
-
-Write each formula without looking. No calculations are needed.
-
-1. What is the gradient between two points?
-2. What is the area of a trapezium?
-3. What is the volume of a cone?
-4. What is the cosine ratio in a right triangle?
-5. What is the mean of values with frequencies?
-
-## Check your recall
-
-1. $m = \frac{y_2-y_1}{x_2-x_1}$.
-2. $A = \frac12(a+b)h$.
-3. $V = \frac13\pi r^2h$.
-4. $\cos\theta = \frac{\text{adjacent}}{\text{hypotenuse}}$.
-5. $\bar{x} = \frac{\sum fx}{\sum f}$.
