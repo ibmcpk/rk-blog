@@ -51,8 +51,11 @@ npm run format   # prettier
 ## Publishing
 
 Every push to `main` builds the site with GitHub Actions
-(`.github/workflows/deploy.yml`) and publishes it to GitHub Pages. The domain
-comes from `public/CNAME`.
+(`.github/workflows/deploy.yml`) and publishes it to GitHub Pages.
+
+The custom domain is set once in the repository, under **Settings → Pages →
+Custom domain**: `rashidkhalid.pk`. (With an Actions-based site, a `CNAME`
+file in the repository is ignored, so there is none here.)
 
 DNS is on Cloudflare. These are the web records — all set to **DNS only**
 (grey cloud), because GitHub Pages cannot issue its certificate behind
@@ -65,6 +68,10 @@ Cloudflare's proxy:
 | A     | @    | 185.199.110.153  |
 | A     | @    | 185.199.111.153  |
 | CNAME | www  | ibmcpk.github.io |
+
+Set the domain on GitHub first, then change the records. GitHub checks the DNS
+and issues the certificate, which can take a few minutes and occasionally up
+to an hour.
 
 The email records (MX, SPF) are left alone.
 
