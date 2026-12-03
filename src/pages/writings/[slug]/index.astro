@@ -1,32 +1,8 @@
 ---
 import { getCollection } from "astro:content";
-import Article from "@layouts/Article.astro";
-import { formatDate } from "@utils/formatDate";
-
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
-
-  return posts.map(post => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+  const ideas = await getCollection("ideas", ({ data }) => !data.draft);
+  return ideas.map(idea => ({ params: { slug: idea.slug } }));
 }
-
-const { post } = Astro.props;
-const { Content } = await post.render();
-const { title, description, pubDatetime, modDatetime } = post.data;
+return Astro.redirect(`/ideas/${Astro.params.slug}/`, 301);
 ---
-
-<Article
-  title={title}
-  description={description}
-  meta={[formatDate(modDatetime ?? pubDatetime)]}
-  backHref="/writings/"
-  backLabel="all writings"
-  activeNav="writings"
-  ogImage={`/writings/${post.slug}.png`}
-  pubDatetime={pubDatetime}
-  modDatetime={modDatetime}
->
-  <Content />
-</Article>

@@ -8,7 +8,7 @@ import HeroLattice from "@components/HeroLattice.astro";
 import getSortedPosts from "@utils/getSortedPosts";
 import { formatDate } from "@utils/formatDate";
 
-const posts = getSortedPosts(await getCollection("blog")).slice(0, 4);
+const posts = getSortedPosts(await getCollection("ideas")).slice(0, 4);
 const learning = posts.find(({ slug }) => slug === "how-learning-works");
 ---
 
@@ -20,9 +20,9 @@ const learning = posts.find(({ slug }) => slug === "how-learning-works");
       <HeroLattice />
       <div class="hero-text">
         <h1>Rashid Khalid</h1>
-        <p class="label hero-sub">Maths · MYP · DP · Lahore</p>
+        <p class="label hero-sub">Maths · Chemistry · Physics · Lahore</p>
         <p class="hero-lede">
-          Notes for students, a few writings, and how learning works.
+          Notes for students, a few ideas, and how learning works.
         </p>
       </div>
     </section>
@@ -32,15 +32,15 @@ const learning = posts.find(({ slug }) => slug === "how-learning-works");
     <section aria-label="Where to start">
       <ul class="toc">
         <li class="toc-row">
-          <a class="toc-link" href="/documents/">
-            <span class="toc-title">Documents</span>
+          <a class="toc-link" href="/notes/">
+            <span class="toc-title">Notes</span>
             <span class="toc-leader" aria-hidden="true"></span>
-            <span class="toc-meta">one-page notes</span>
+            <span class="toc-meta">PDFs for students</span>
           </a>
         </li>
         <li class="toc-row">
-          <a class="toc-link" href="/writings/">
-            <span class="toc-title">Writings</span>
+          <a class="toc-link" href="/ideas/">
+            <span class="toc-title">Ideas</span>
             <span class="toc-leader" aria-hidden="true"></span>
             <span class="toc-meta">a few pieces</span>
           </a>
@@ -48,10 +48,10 @@ const learning = posts.find(({ slug }) => slug === "how-learning-works");
         {
           learning && (
             <li class="toc-row">
-              <a class="toc-link" href={`/writings/${learning.slug}/`}>
+              <a class="toc-link" href={`/ideas/${learning.slug}/`}>
                 <span class="toc-title">{learning.data.title}</span>
                 <span class="toc-leader" aria-hidden="true" />
-                <span class="toc-meta">when the exam is close</span>
+                <span class="toc-meta">on learning</span>
               </a>
             </li>
           )
@@ -70,7 +70,7 @@ const learning = posts.find(({ slug }) => slug === "how-learning-works");
             <ul class="toc">
               {posts.map(({ data, slug }) => (
                 <li class="toc-row">
-                  <a class="toc-link" href={`/writings/${slug}/`}>
+                  <a class="toc-link" href={`/ideas/${slug}/`}>
                     <span class="toc-title">{data.title}</span>
                     <span class="toc-leader" aria-hidden="true" />
                     <span class="toc-meta">{formatDate(data.pubDatetime)}</span>

@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import getSortedPosts from "@utils/getSortedPosts";
+import { formatDate } from "@utils/formatDate";
+
+const posts = getSortedPosts(await getCollection("ideas"));
+---
+
+<Layout title="Ideas" description="A few thoughts, in English and Urdu.">
+  <Header activeNav="ideas" />
+  <main id="main-content" class="shell">
+    <header class="page-head">
+      <h1>Ideas</h1><p>A few thoughts, in English and Urdu.</p>
+    </header>
+    <section class="poetry" aria-label="Bulleh Shah">
+      <blockquote lang="pa-Arab" dir="rtl" class="urdu">
+        اِک نقطے وچ گل مکدی ہے<br />پَھڑ نُقطہ چھوڑ حساباں نوں
+      </blockquote>
+      <p class="poetry-credit">
+        Bulleh Shah · <a
+          class="link"
+          href="https://azkalam.com/bulleh-shah/ek-nukte-wich-gal-mukdi-ae-phar-nuqta-chor-hisaaban-noon/"
+          >Read the full poem</a
+        > · <a class="link" href="https://azkalam.com/bullehshah/"
+          >More of his poetry</a
+        >
+      </p>
+    </section>
+    <hr class="border-0 border-t border-rule" />
+    <ul class="toc mt-4">
+      {
+        posts.map(({ data, slug }) => (
+          <li class="toc-row">
+            <>
+              <a class="toc-link" href={`/ideas/${slug}/`}>
+                <>
+                  <span class="toc-title">{data.title}</span>
+                  <span class="toc-leader" aria-hidden="true" />
+                  <span class="toc-meta">{formatDate(data.pubDatetime)}</span>
+                </>
+              </a>
+              <p class="toc-desc">{data.description}</p>
+            </>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+  <Footer />
+</Layout>

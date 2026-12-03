@@ -22,10 +22,10 @@ export default () => {
 
       <div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
         <div style={{ fontSize: 62, fontWeight: 600, lineHeight: 1.15 }}>
-          Maths · MYP · DP · Lahore
+          Maths · Chemistry · Physics · Lahore
         </div>
         <div style={{ fontSize: 30, lineHeight: 1.45, color: "#5f584f" }}>
-          Notes for students, a few writings, and how learning works.
+          Notes for students, a few ideas, and how learning works.
         </div>
       </div>
 

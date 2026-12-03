@@ -1,0 +1,36 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import Glyph from "@components/Glyph.astro";
+import { SITE } from "@config";
+import who from "../data/who.json";
+---
+
+<Layout title="Who" description="Maths, chemistry and physics in Lahore.">
+  <Header activeNav="who" />
+  <main id="main-content" class="shell">
+    <article>
+      <header class="article-head">
+        <h1>{SITE.author}</h1>
+        <p class="standfirst">{who.intro}</p>
+      </header>
+      <section class="about-section" aria-labelledby="path">
+        <h2 id="path" class="label">A little of the path</h2>
+        <ol class="path-list">
+          {
+            who.path.map(line => (
+              <li>
+                <>
+                  <Glyph name="ring" class="h-6 w-6" />
+                  <span>{line}</span>
+                </>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Layout>

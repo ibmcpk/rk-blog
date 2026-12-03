@@ -1,31 +1,8 @@
 ---
 import { getCollection } from "astro:content";
-import Article from "@layouts/Article.astro";
-import { formatMonth } from "@utils/formatDate";
-
 export async function getStaticPaths() {
-  const docs = await getCollection("docs", ({ data }) => !data.draft);
-
-  return docs.map(doc => ({
-    params: { slug: doc.slug },
-    props: { doc },
-  }));
+  const notes = await getCollection("notes", ({ data }) => !data.draft);
+  return notes.map(note => ({ params: { slug: note.slug } }));
 }
-
-const { doc } = Astro.props;
-const { Content } = await doc.render();
-const { title, description, subject, level, updated } = doc.data;
-
-const meta = [level, subject, `updated ${formatMonth(updated)}`];
+return Astro.redirect(`/notes/${Astro.params.slug}/`, 301);
 ---
-
-<Article
-  title={title}
-  description={description}
-  meta={meta}
-  backHref="/documents/"
-  backLabel="all documents"
-  activeNav="documents"
->
-  <Content />
-</Article>

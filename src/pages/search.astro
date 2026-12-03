@@ -6,34 +6,34 @@ import Footer from "@components/Footer.astro";
 import SearchBar from "@components/Search";
 import getSortedPosts from "@utils/getSortedPosts";
 
-const docs = (await getCollection("docs", ({ data }) => !data.draft)).sort(
+const docs = (await getCollection("notes", ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
 );
-const posts = getSortedPosts(await getCollection("blog"));
+const posts = getSortedPosts(await getCollection("ideas"));
 
 const searchList = [
   ...docs.map(({ data, slug }) => ({
     title: data.title,
     description: data.description,
-    href: `/documents/${slug}/`,
+    href: `/notes/${slug}/`,
     kind: data.subject,
   })),
   ...posts.map(({ data, slug }) => ({
     title: data.title,
     description: data.description,
-    href: `/writings/${slug}/`,
-    kind: "writing",
+    href: `/ideas/${slug}/`,
+    kind: "idea",
   })),
 ];
 ---
 
-<Layout title="Search" description="Find a document or a writing.">
+<Layout title="Search" description="Find a note or an idea.">
   <Header activeNav="search" />
 
   <main id="main-content" class="shell">
     <header class="page-head">
       <h1>Search</h1>
-      <p>Documents and writings.</p>
+      <p>Notes and ideas.</p>
     </header>
 
     <hr class="border-0 border-t border-rule" />

@@ -303,7 +303,7 @@
     @apply mb-1;
   }
 
-  /* ---------- Articles (writings and documents) ---------- */
+  /* ---------- Articles (ideas and notes) ---------- */
   .article-head {
     @apply max-w-measure pb-1 pt-11;
   }
@@ -330,7 +330,7 @@
     @apply inline-block h-2 w-2 bg-ink-3;
   }
 
-  /* ---------- About ---------- */
+  /* ---------- Who ---------- */
   .about-section {
     @apply mt-10;
   }
@@ -350,12 +350,6 @@
   }
   .path-list svg {
     @apply mt-[0.12rem] text-accent;
-  }
-  .elsewhere ul {
-    @apply m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0;
-  }
-  .colophon p {
-    @apply mb-0 max-w-[34rem] text-[0.95rem] leading-relaxed text-ink-2;
   }
 
   /* ---------- 404 ---------- */
@@ -556,4 +550,44 @@
   blockquote {
     break-inside: avoid;
   }
+}
+
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-400-normal.woff2")
+    format("woff2");
+}
+.urdu {
+  font-family: "Noto Nastaliq Urdu", "Source Serif 4", serif;
+  font-size: 1.16rem;
+  line-height: 2.8;
+  text-align: right;
+}
+.poetry {
+  max-width: 38rem;
+  padding: 0 0 2rem;
+}
+.poetry blockquote {
+  margin: 0;
+  color: rgb(var(--color-accent));
+}
+.poetry-credit {
+  margin-top: 0.8rem;
+  font-size: 0.88rem;
+  color: rgb(var(--color-ink-2));
+}
+.pdf-download {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgb(var(--color-accent) / 0.4);
+  border-radius: 2px;
+  background: rgb(var(--color-accent-soft));
+  text-decoration: none !important;
+  font-size: 0.95rem;
+}
+.pdf-download:hover {
+  border-color: rgb(var(--color-accent));
 }

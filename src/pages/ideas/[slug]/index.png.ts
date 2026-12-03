@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import { generateOgImageForPost } from "@utils/generateOgImages";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  const posts = await getCollection("ideas", ({ data }) => !data.draft);
 
   return posts.map(post => ({
     params: { slug: post.slug },
@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 export const GET: APIRoute = async ({ props }) =>
   new Response(
-    await generateOgImageForPost(props.post as CollectionEntry<"blog">),
+    await generateOgImageForPost(props.post as CollectionEntry<"ideas">),
     {
       headers: { "Content-Type": "image/png" },
     }
