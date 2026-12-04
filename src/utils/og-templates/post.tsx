@@ -1,6 +1,6 @@
 import { SITE } from "@config";
 import type { CollectionEntry } from "astro:content";
-import { ringDataUri } from "./ring";
+import { nuqtaDataUri } from "./nuqta";
 
 export default (post: CollectionEntry<"ideas">) => {
   return (
@@ -12,12 +12,12 @@ export default (post: CollectionEntry<"ideas">) => {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 80px",
-        background: "#fbf8f2",
-        color: "#2b2825",
+        background: "#102e34",
+        color: "#f6f3e8",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-        <img src={ringDataUri} width="46" height="46" />
+        <img src={nuqtaDataUri} width="46" height="46" />
         <div style={{ fontSize: 30, fontWeight: 600 }}>{SITE.author}</div>
       </div>
 
@@ -40,10 +40,10 @@ export default (post: CollectionEntry<"ideas">) => {
           alignItems: "center",
           gap: "24px",
           fontSize: 24,
-          color: "#746c62",
+          color: "#a7bcb1",
         }}
       >
-        <div style={{ flex: 1, height: 2, background: "#e2dacb" }} />
+        <div style={{ flex: 1, height: 2, background: "#53746c" }} />
         <div>{new URL(SITE.website).hostname}</div>
       </div>
     </div>

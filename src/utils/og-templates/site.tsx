@@ -1,5 +1,5 @@
 import { SITE } from "@config";
-import { ringDataUri } from "./ring";
+import { nuqtaDataUri } from "./nuqta";
 
 export default () => {
   return (
@@ -11,12 +11,12 @@ export default () => {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 80px",
-        background: "#fbf8f2",
-        color: "#2b2825",
+        background: "#102e34",
+        color: "#f6f3e8",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-        <img src={ringDataUri} width="56" height="56" />
+        <img src={nuqtaDataUri} width="56" height="56" />
         <div style={{ fontSize: 36, fontWeight: 600 }}>{SITE.title}</div>
       </div>
 
@@ -24,7 +24,7 @@ export default () => {
         <div style={{ fontSize: 62, fontWeight: 600, lineHeight: 1.15 }}>
           Maths · Chemistry · Physics · Lahore
         </div>
-        <div style={{ fontSize: 30, lineHeight: 1.45, color: "#5f584f" }}>
+        <div style={{ fontSize: 30, lineHeight: 1.45, color: "#becfc7" }}>
           Notes for students, a few ideas, and how learning works.
         </div>
       </div>
@@ -35,10 +35,10 @@ export default () => {
           alignItems: "center",
           gap: "24px",
           fontSize: 24,
-          color: "#746c62",
+          color: "#a7bcb1",
         }}
       >
-        <div style={{ flex: 1, height: 2, background: "#e2dacb" }} />
+        <div style={{ flex: 1, height: 2, background: "#53746c" }} />
         <div>{new URL(SITE.website).hostname}</div>
       </div>
     </div>
