@@ -1,18 +1,24 @@
 ---
-title: "Apple · DP Maths AA"
-description: "Five minutes of formula recall."
+title: Apple · DP Maths AA
+description: Five minutes of formula recall.
+draft: false
 ---
-
 Five minutes. Choose one answer for each multiple-choice question, then complete the formulas. No calculations are needed.
 
 ## Multiple choice
 
 1. The cosine rule is:  
-   A. $c^2=a^2+b^2+2ab\cos C$; B. $c^2=a^2+b^2-2ab\cos C$; C. $c=a+b$.
-2. The derivative of $f(g(x))$ is:  
-   A. $f'(g(x))g'(x)$; B. $f'(x)g'(x)$; C. $f(g'(x))$.
-3. For $X\sim\mathrm{Bin}(n,p)$, the variance is:  
-   A. $np$; B. $n(1-p)$; C. $np(1-p)$.
+   A. $c^2=a^2+b^2+2ab\cos C$;
+   B. $c^2=a^2+b^2-2ab\cos C$;
+   C. $c=a+b$.
+3. The derivative of $f(g(x))$ is:  
+   A. $f'(g(x))g'(x)$;
+   B. $f'(x)g'(x)$;
+   C. $f(g'(x))$.
+5. For $X\sim\mathrm{Bin}(n,p)$, the variance is:  
+   A. $np$;
+   B. $n(1-p)$;
+   C. $np(1-p)$.
 
 ## Fill in the blanks
 
