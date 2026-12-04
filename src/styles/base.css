@@ -52,30 +52,30 @@
     format("woff2");
 }
 
-/* ---------- Colour: warm paper, pencil ink, one quiet accent ---------- */
+/* ---------- Shrine green, blue-green ink and warm paper ---------- */
 @layer base {
   :root,
   html[data-theme="light"] {
-    --color-paper: 251 248 242;
-    --color-paper-2: 244 239 229;
-    --color-ink: 43 40 37;
-    --color-ink-2: 95 88 79;
-    --color-ink-3: 116 108 98;
-    --color-rule: 226 218 203;
-    --color-accent: 47 111 102;
-    --color-accent-soft: 228 239 236;
+    --color-paper: 248 247 239;
+    --color-paper-2: 235 239 229;
+    --color-ink: 26 47 46;
+    --color-ink-2: 70 92 86;
+    --color-ink-3: 84 105 97;
+    --color-rule: 207 218 204;
+    --color-accent: 26 101 85;
+    --color-accent-soft: 223 235 225;
     color-scheme: light;
   }
 
   html[data-theme="dark"] {
-    --color-paper: 28 26 23;
-    --color-paper-2: 36 33 29;
-    --color-ink: 233 227 215;
-    --color-ink-2: 179 170 155;
-    --color-ink-3: 145 137 123;
-    --color-rule: 56 51 44;
-    --color-accent: 134 194 182;
-    --color-accent-soft: 38 48 45;
+    --color-paper: 16 35 38;
+    --color-paper-2: 24 48 49;
+    --color-ink: 236 239 226;
+    --color-ink-2: 186 204 189;
+    --color-ink-3: 156 180 165;
+    --color-rule: 53 80 73;
+    --color-accent: 150 209 177;
+    --color-accent-soft: 32 63 56;
     color-scheme: dark;
   }
 
@@ -198,12 +198,6 @@
   }
   .brand {
     @apply inline-flex items-center gap-[0.6rem] text-[1.125rem] font-semibold leading-none tracking-[-0.01em];
-  }
-  .brand svg {
-    transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .brand:hover svg {
-    transform: rotate(60deg);
   }
   .header-icons {
     @apply ml-auto flex items-center gap-[0.15rem];
@@ -496,6 +490,194 @@
   }
 }
 
+/* ---------- Nuqta: a point, a lattice, and an ascending sky ---------- */
+@layer components {
+  .site-header {
+    border-top: 3px solid #285f50;
+    background: rgb(var(--color-paper));
+  }
+  .header-row {
+    padding-top: 1.25rem;
+    padding-bottom: 1.1rem;
+  }
+  .brand {
+    letter-spacing: -0.025em;
+  }
+  .brand svg {
+    color: rgb(var(--color-accent));
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .site-nav a {
+    font-size: 0.94rem;
+  }
+  .hero {
+    isolation: isolate;
+    margin-top: 2.35rem;
+    padding: clamp(2rem, 5vw, 3.2rem);
+    min-height: 24.5rem;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(ellipse at 79% 24%, #2c625d 0%, transparent 49%),
+      linear-gradient(135deg, #102f35 0%, #133e3d 58%, #1d5149 100%);
+    color: #f6f4e9;
+    border: 1px solid #496c60;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0.55rem;
+    border: 1px solid rgb(211 220 192 / 0.2);
+    pointer-events: none;
+  }
+  .hero-text {
+    max-width: 23rem;
+  }
+  .hero-kicker {
+    margin: 0 0 1.5rem;
+    color: #d3d6b5;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2.35rem, 5.5vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .hero-sub {
+    color: #bad7c4;
+    line-height: 1.8;
+    letter-spacing: 0.1em;
+  }
+  .hero-lede {
+    max-width: 20rem;
+    color: #d8e5d7;
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+  .hero-verse {
+    margin-top: 1.8rem;
+    padding-top: 1.05rem;
+    border-top: 1px solid rgb(223 226 200 / 0.3);
+    width: fit-content;
+  }
+  .hero-verse p {
+    font-family: "Noto Nastaliq Urdu", serif;
+    font-size: 1.08rem;
+    line-height: 2.3;
+    text-align: left;
+    margin: 0;
+    color: #f2dfb3;
+  }
+  .hero-verse a {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    color: #c0d3bc;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .hero-verse a:hover {
+    color: #fff;
+  }
+  .lattice {
+    position: absolute;
+    width: min(54%, 24rem);
+    height: auto;
+    right: 0;
+    top: auto;
+    bottom: -1px;
+    color: inherit;
+    opacity: 1;
+  }
+  .divider {
+    margin-top: 2.8rem;
+    margin-bottom: 2.8rem;
+  }
+  .divider svg {
+    color: rgb(var(--color-accent));
+  }
+  .toc-row {
+    border-bottom: 1px solid rgb(var(--color-rule) / 0.65);
+  }
+  .toc-row:last-child {
+    border-bottom: 0;
+  }
+  .toc-title {
+    font-weight: 400;
+  }
+  .page-head h1,
+  .article-head h1 {
+    font-weight: 400;
+  }
+  .page-head::before {
+    content: "";
+    display: block;
+    width: 0.4rem;
+    height: 0.4rem;
+    background: rgb(var(--color-accent));
+    border-radius: 50%;
+    margin-bottom: 1.25rem;
+  }
+  .group h2 {
+    color: rgb(var(--color-accent));
+  }
+  .qed {
+    border-radius: 50%;
+    background: rgb(var(--color-accent));
+  }
+  main.shell {
+    padding-bottom: 4rem;
+  }
+  .site-footer {
+    margin-top: auto;
+  }
+  .footer-row {
+    border-top: 1px solid rgb(var(--color-paper-2));
+  }
+  @media (max-width: 639px) {
+    .hero {
+      min-height: 25rem;
+      padding: 2.2rem 1.6rem;
+      margin-top: 1.5rem;
+    }
+    .hero-text {
+      max-width: 19rem;
+    }
+    .lattice {
+      width: 70%;
+      right: -17%;
+      bottom: 0;
+      top: auto;
+      opacity: 0.5;
+    }
+    .hero-lede {
+      max-width: 16rem;
+    }
+    .toc-link {
+      gap: 0.5rem;
+    }
+    .toc-leader {
+      min-width: 0.5rem;
+    }
+    .toc-meta {
+      font-size: 0.65rem;
+      letter-spacing: 0.02em;
+    }
+  }
+  @media (max-width: 380px) {
+    .toc-link {
+      flex-wrap: wrap;
+    }
+    .toc-meta {
+      white-space: normal;
+    }
+  }
+}
+
 /* ---------- Motion and print ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -524,6 +706,22 @@
   .shell {
     max-width: none;
     padding: 0;
+  }
+  .hero {
+    color: #000;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  .hero::before {
+    display: none;
+  }
+  .hero-sub,
+  .hero-lede,
+  .hero-kicker,
+  .hero-verse p,
+  .hero-verse a {
+    color: #000;
   }
   .prose {
     max-width: none;
@@ -568,7 +766,9 @@
 }
 .poetry {
   max-width: 38rem;
-  padding: 0 0 2rem;
+  border-left: 1px solid rgb(var(--color-accent) / 0.45);
+  padding: 0.1rem 0 0.1rem 1.25rem;
+  margin: 0.5rem 0 2rem;
 }
 .poetry blockquote {
   margin: 0;

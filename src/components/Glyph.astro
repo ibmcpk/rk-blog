@@ -1,6 +1,6 @@
 ---
 export interface Props {
-  name: "ring" | "eq" | "because" | "therefore" | "arrow-left" | "arrow-up";
+  name: "nuqta" | "because" | "therefore" | "arrow-left" | "arrow-up";
   class?: string;
 }
 
@@ -9,17 +9,11 @@ const { name, class: className = "h-4 w-4" } = Astro.props;
 // Small marks, drawn rather than typed, so they do not depend on which
 // symbols a reader's fonts happen to carry.
 const glyphs = {
-  // A benzene ring: a hexagon with alternating double bonds.
-  ring: {
+  // A single point: the nuqta.
+  nuqta: {
     viewBox: "0 0 24 24",
-    stroke: true,
-    body: '<path d="M12 2 20.66 7v10L12 22 3.34 17V7Z"/><path d="M12.77 5.68l4.33 2.5M17.1 15.83l-4.33 2.5M6.14 14.5V9.5"/>',
-  },
-  // Reversible reaction arrows.
-  eq: {
-    viewBox: "0 0 16 16",
-    stroke: true,
-    body: '<path d="M2 5.5h12M14 5.5l-3.5 3M14 10.5H2M2 10.5l3.5-3"/>',
+    stroke: false,
+    body: '<circle cx="12" cy="12" r="5.5"/>',
   },
   // ∵
   because: {
