@@ -7,7 +7,7 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument, rgb } from "pdf-lib";
 
 const require = createRequire(import.meta.url);
 const { NodeCompiler } = require("@myriaddreamin/typst-ts-node-compiler");
@@ -123,6 +123,45 @@ function block(node) {
       return (node.children || []).map(block).join("");
   }
 }
+// A restrained vector mark in the top margin: a single nuqta within an
+// eightfold geometric arch. The body starts one inch down, below the mark.
+async function brandPdf(bytes) {
+  const pdf = await PDFDocument.load(bytes);
+  for (const page of pdf.getPages()) {
+    const x = page.getWidth() - 122;
+    const top = page.getHeight() - 20;
+    const green = rgb(0.31, 0.46, 0.39);
+    const geometry = {
+      x,
+      y: top,
+      scale: 0.32,
+      borderColor: green,
+      borderWidth: 0.8,
+      borderOpacity: 0.7,
+    };
+    page.drawSvgPath(
+      "M 10 94 L 10 45 C 10 27 27 18 50 5 C 73 18 90 27 90 45 L 90 94",
+      geometry
+    );
+    page.drawSvgPath(
+      "M 15 94 L 15 46 C 15 31 29 23 50 11 C 71 23 85 31 85 46 L 85 94",
+      { ...geometry, borderWidth: 0.5, borderOpacity: 0.45 }
+    );
+    page.drawSvgPath(
+      "M 50 25 L 56 38 L 69 32 L 63 45 L 76 51 L 63 57 L 69 70 L 56 64 L 50 77 L 44 64 L 31 70 L 37 57 L 24 51 L 37 45 L 31 32 L 44 38 Z",
+      { ...geometry, borderWidth: 0.5, borderOpacity: 0.55 }
+    );
+    page.drawCircle({
+      x: x + 16,
+      y: top - 16.32,
+      size: 1.15,
+      color: green,
+      opacity: 0.9,
+    });
+  }
+  return pdf.save();
+}
+
 // Word 2003's Normal style: a white A4 page, black 12 pt serif type and
 // classic Word margins. Tinos provides Times-compatible metrics without
 // requiring a licensed Microsoft font on the build machine.
@@ -145,7 +184,7 @@ for (const file of readCollection("notes")) {
   const typst = `${preamble}#strong[${text(data.title)}]\n\n${tree.children.map(block).join("\n")}`;
   const filename = path.join(scratch, `${path.parse(file).name}.typ`);
   fs.writeFileSync(filename, typst);
-  const pdf = compiler.pdf({ mainFilePath: filename });
+  const pdf = await brandPdf(compiler.pdf({ mainFilePath: filename }));
   fs.writeFileSync(path.join(output, `${path.parse(file).name}.pdf`), pdf);
   console.log(`Note PDF: ${file}`);
 }
@@ -183,6 +222,6 @@ for (const file of readCollection("apples")) {
     throw new Error(
       `Apple ${file} must have exactly two pages, got ${document.getPageCount()}. Shorten its content.`
     );
-  fs.writeFileSync(path.join(output, `${slug}-apple.pdf`), pdf);
+  fs.writeFileSync(path.join(output, `${slug}-apple.pdf`), await brandPdf(pdf));
   console.log(`Apple PDF: ${file}`);
 }

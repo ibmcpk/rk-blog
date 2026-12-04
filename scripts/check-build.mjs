@@ -3,9 +3,39 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import matter from "gray-matter";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
-import { PDFDocument } from "pdf-lib";
+import {
+  PDFArray,
+  PDFDocument,
+  PDFRawStream,
+  decodePDFRawStream,
+} from "pdf-lib";
 
 const html = path => readFileSync(`dist/${path}`, "utf8");
+
+// The branding is appended as a separate vector content stream to each page.
+// Inspect it rather than relying on a visual or on raster-image resources.
+async function checkGeneratedPdf(path) {
+  const pdf = await PDFDocument.load(readFileSync(path));
+  for (const page of pdf.getPages()) {
+    assert.ok(
+      Math.abs(page.getWidth() - 595.28) < 1 &&
+        Math.abs(page.getHeight() - 841.89) < 1,
+      `${path}: not A4`
+    );
+    const contents = page.node.Contents();
+    assert.ok(
+      contents instanceof PDFArray && contents.size() > 0,
+      `${path}: no page contents`
+    );
+    const stream = pdf.context.lookup(contents.get(contents.size() - 1));
+    assert.ok(stream instanceof PDFRawStream, `${path}: no branding stream`);
+    const ops = Buffer.from(decodePDFRawStream(stream).decode()).toString();
+    assert.match(ops, /10 94 m\s+10 45 l/, `${path}: missing arch`);
+    assert.match(ops, /50 25 m\s+56 38 l/, `${path}: missing geometric star`);
+    assert.match(ops, /0\.31 0\.46 0\.39 rg/, `${path}: missing nuqta`);
+  }
+  return pdf;
+}
 const notes = readdirSync("src/content/notes").filter(f => f.endsWith(".md"));
 for (const file of notes) {
   const { data } = matter.read(`src/content/notes/${file}`);
@@ -16,6 +46,7 @@ for (const file of notes) {
     html(`notes/${slug}/index.html`).includes(pdf),
     `${slug}: missing PDF link`
   );
+  if (!data.file) await checkGeneratedPdf(`dist${pdf}`);
   if (pdf.startsWith("/")) {
     assert.equal(
       readFileSync(`dist${pdf}`).subarray(0, 5).toString(),
@@ -38,15 +69,8 @@ for (const slug of [
   const apple = html(`notes/${slug}/apple/index.html`);
   for (const label of ["Multiple choice", "Fill in the blanks", "Answer key"])
     assert.ok(apple.includes(label));
-  const pdf = await PDFDocument.load(readFileSync(`dist${quizPath}`));
+  const pdf = await checkGeneratedPdf(`dist${quizPath}`);
   assert.equal(pdf.getPageCount(), 2, `${slug}: Apple must be two pages`);
-  for (const p of pdf.getPages()) {
-    assert.ok(
-      Math.abs(p.getWidth() - 595.28) < 1 &&
-        Math.abs(p.getHeight() - 841.89) < 1,
-      `${slug}: not A4`
-    );
-  }
 }
 const parser = unified().use(remarkParse);
 for (const file of readdirSync("src/content/ideas").filter(f =>
@@ -66,5 +90,5 @@ for (const file of readdirSync("src/content/ideas").filter(f =>
 assert.match(html("ideas/index.html"), /اِک نقطے وچ گل مکدی ہے/);
 assert.ok(!existsSync("dist/notes/myp-criterion-b/index.html"));
 console.log(
-  `Checked ${notes.length} notes, four booklet quizzes, and bilingual ideas.`
+  `Checked ${notes.length} notes, branded A4 PDFs, four Apple quizzes, and bilingual ideas.`
 );
